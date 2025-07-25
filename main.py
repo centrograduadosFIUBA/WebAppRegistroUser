@@ -1,14 +1,16 @@
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, redirect, render_template, request, url_for, session
 
 # Crear una instancia de aplicacion en flask
 app = Flask(__name__)
+app.secret_key = 'tu_clave_secreta_aqui'  # Necesario para usar sesiones
 
 
 # Definir una ruta (pagina principal)
 @app.route('/')
 def home():
   #return "Hola mundo, desde mi servidor Flask en Replit!!!"
-  return render_template('index.html')
+  nombre_usuario = session.get('nombre_usuario')
+  return render_template('index.html', nombre_usuario=nombre_usuario)
 
 
 # Definir la ruta para la pagina de registro
@@ -25,6 +27,9 @@ def registrar():
     print(f"Nombre: {nombre}")
     print(f"Email: {email}")
     print(f"Password: {password}")
+
+    # Guardar el nombre del usuario en la sesión
+    session['nombre_usuario'] = nombre
 
     # Redirigir a la pagina principal
     return redirect(url_for('home'))

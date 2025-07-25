@@ -6,8 +6,13 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"> <!-- Enlace al archivo CSS -->
 </head>
 <body>
-    <h1>Bienvenido a mi Aplicación de Registro</h1>
-    <p>Este es el inicio. Pronto podrás registrarte.</p>
-    <a href="/registrar">Registrarme</a>
+    {% if nombre_usuario %}
+        <h1>¡Hola {{ nombre_usuario }}! Bienvenido a mi Aplicación</h1>
+        <p>Te has registrado exitosamente.</p>
+    {% else %}
+        <h1>Bienvenido a mi Aplicación de Registro</h1>
+        <p>Este es el inicio. Pronto podrás registrarte.</p>
+        <a href="/registrar">Registrarme</a>
+    {% endif %}
 </body>
 </html>
