@@ -9,11 +9,13 @@
     {% if nombre_usuario %}
         <h1>¡Hola {{ nombre_usuario }}! Bienvenido a mi Aplicación</h1>
         <p>Te has registrado exitosamente.</p>
+        <a href="/usuarios">Ver Usuarios</a> | 
         <a href="/logout">Cerrar Sesión</a>
     {% else %}
         <h1>Bienvenido a mi Aplicación de Registro</h1>
         <p>Este es el inicio. Pronto podrás registrarte.</p>
-        <a href="/registrar">Registrarme</a>
+        <a href="/registrar">Registrarme</a> | 
+        <a href="/usuarios">Ver Usuarios</a>
     {% endif %}
 </body>
 </html>

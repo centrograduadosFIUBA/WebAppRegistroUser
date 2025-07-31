@@ -56,6 +56,25 @@ def registrar():
   return render_template('registro.html')
 
 
+# Definir la ruta para mostrar usuarios
+@app.route('/usuarios')
+def usuarios():
+  # Conectar a la base de datos
+  conn = sqlite3.connect('database.db')
+  cursor = conn.cursor()
+  
+  # Obtener todos los usuarios
+  cursor.execute('SELECT username FROM users')
+  usuarios_db = cursor.fetchall()
+  
+  # Cerrar la conexión
+  conn.close()
+  
+  # Convertir la lista de tuplas a lista de strings
+  usuarios_lista = [usuario[0] for usuario in usuarios_db]
+  
+  return render_template('usuarios.html', usuarios=usuarios_lista)
+
 # Definir la ruta para logout
 @app.route('/logout')
 def logout():
