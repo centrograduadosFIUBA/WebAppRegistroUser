@@ -40,6 +40,15 @@ def registrar():
   return render_template('registro.html')
 
 
+# Definir la ruta para logout
+@app.route('/logout')
+def logout():
+  # Limpiar la sesión
+  session.pop('nombre_usuario', None)
+  # Redirigir a la página principal
+  return redirect(url_for('home'))
+
+
 # Arrancar el servidor
 if __name__ == '__main__':
   app.run(host='0.0.0.0', port=5000)
