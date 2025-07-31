@@ -1,9 +1,12 @@
 from flask import Flask, redirect, render_template, request, url_for, session
 
+from datetime import timedelta
+
 # Crear una instancia de aplicacion en flask
 app = Flask(__name__)
 app.secret_key = 'tu_clave_secreta_aqui'  # Necesario para usar sesiones
-
+# determinar tiempo de vida de la sesion
+app.permanent_session_lifetime = timedelta(minutes=30)  # 30 minutos
 
 # Definir una ruta (pagina principal)
 @app.route('/')
