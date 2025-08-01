@@ -93,6 +93,8 @@ def usuarios():
 def logout():
   # Limpiar la sesión
   session.pop('nombre_usuario', None)
+  # Mensaje de confirmación de logout
+  flash('Has cerrado sesión exitosamente. ¡Vuelve pronto!', 'success')
   # Redirigir a la página principal
   return redirect(url_for('home'))
 
