@@ -63,17 +63,14 @@ def usuarios():
   conn = sqlite3.connect('database.db')
   cursor = conn.cursor()
   
-  # Obtener todos los usuarios
-  cursor.execute('SELECT * FROM users')
+  # Obtener username y email de todos los usuarios
+  cursor.execute('SELECT username, email FROM users')
   usuarios_db = cursor.fetchall()
   
   # Cerrar la conexión
   conn.close()
   
-  # Convertir la lista de tuplas a lista de strings
-  usuarios_lista = [usuario[0] for usuario in usuarios_db]
-  
-  return render_template('usuarios.html', usuarios=usuarios_lista)
+  return render_template('usuarios.html', usuarios=usuarios_db)
 
 # Definir la ruta para logout
 @app.route('/logout')
