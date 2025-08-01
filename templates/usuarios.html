@@ -9,7 +9,7 @@
     <h2>Usuarios Registrados</h2>
     <ul>
         {% for usuario in usuarios %}
-            <li>{{ usuario }}</li>
+            <li>{{ usuario.userna }} - {{email}}</li>
         {% else %}
             <li>No hay usuarios registrados todavía.</li>
         {% endfor %}

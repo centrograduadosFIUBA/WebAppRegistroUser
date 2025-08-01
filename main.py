@@ -35,7 +35,7 @@ def registrar():
     print(f"Password: {password}")
 
     # Hashear la contraseña
-    password_hashed = generate_password_hash(password, method='sha256')
+    password_hashed = generate_password_hash(password)
     print(f"Password hasheada: {password_hashed}")
 
     # Conectar a la base de datos
@@ -64,7 +64,7 @@ def usuarios():
   cursor = conn.cursor()
   
   # Obtener todos los usuarios
-  cursor.execute('SELECT username FROM users')
+  cursor.execute('SELECT * FROM users')
   usuarios_db = cursor.fetchall()
   
   # Cerrar la conexión
