@@ -88,6 +88,39 @@ def usuarios():
   
   return render_template('usuarios.html', usuarios=usuarios_db)
 
+# Definir la ruta para login
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+  if request.method == 'POST':
+    # Obtener los datos del formulario
+    email = request.form['email']
+    password = request.form['password']
+
+    try:
+      # Conectar a la base de datos
+      conn = sqlite3.connect('database.db')
+      conn.row_factory = sqlite3.Row
+      cursor = conn.cursor()
+      
+      # Buscar el usuario por email
+      cursor.execute('SELECT * FROM users WHERE email = ?', (email,))
+      usuario = cursor.fetchone()
+      conn.close()
+
+      if usuario and check_password_hash(usuario['password'], password):
+        # Login exitoso
+        session['nombre_usuario'] = usuario['username']
+        flash(f'¡Bienvenido de vuelta, {usuario["username"]}!', 'success')
+        return redirect(url_for('home'))
+      else:
+        # Credenciales incorrectas
+        flash('Email o contraseña incorrectos. Inténtalo de nuevo.', 'error')
+        
+    except Exception as e:
+      flash('Error al iniciar sesión. Inténtalo de nuevo.', 'error')
+
+  return render_template('login.html')
+
 # Definir la ruta para logout
 @app.route('/logout')
 def logout():
