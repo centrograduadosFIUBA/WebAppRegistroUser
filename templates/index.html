@@ -31,30 +31,6 @@
         <a href="/usuarios">Ver Usuarios</a>
     {% endif %}
 
-    <script>
-        // Auto-ocultar mensajes flash después de 5 segundos
-        document.addEventListener('DOMContentLoaded', function() {
-            const flashMessages = document.querySelectorAll('.flash-message');
-            
-            flashMessages.forEach(function(message) {
-                // Auto-ocultar después de 5 segundos
-                setTimeout(function() {
-                    message.style.animation = 'slideOut 0.3s ease-out';
-                    setTimeout(function() {
-                        message.remove();
-                    }, 300);
-                }, 5000);
-                
-                // Permitir cerrar manualmente
-                const closeBtn = message.querySelector('.close-btn');
-                closeBtn.addEventListener('click', function() {
-                    message.style.animation = 'slideOut 0.3s ease-out';
-                    setTimeout(function() {
-                        message.remove();
-                    }, 300);
-                });
-            });
-        });
-    </script>
+    <script src="{{ url_for('static', filename='flash-messages.js') }}"></script>
 </body>
 </html>
