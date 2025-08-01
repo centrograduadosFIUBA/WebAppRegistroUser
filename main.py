@@ -1,5 +1,5 @@
 import sqlite3
-from flask import Flask, redirect, render_template, request, url_for, session
+from flask import Flask, redirect, render_template, request, url_for, session, flash
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from datetime import timedelta
@@ -38,20 +38,34 @@ def registrar():
     password_hashed = generate_password_hash(password)
     print(f"Password hasheada: {password_hashed}")
 
-    # Conectar a la base de datos
-    conn = sqlite3.connect('database.db')
-    cursor = conn.cursor()
-    # Insertar el nuevo usuario en la base de datos
-    cursor.execute('INSERT INTO users (username, email, password) VALUES (?, ?, ?)', (nombre, email, password_hashed))
-    # Guardar los cambios y cerrar la conexión
-    conn.commit()
-    conn.close()
+    try:
+      # Conectar a la base de datos
+      conn = sqlite3.connect('database.db')
+      cursor = conn.cursor()
+      # Insertar el nuevo usuario en la base de datos
+      cursor.execute('INSERT INTO users (username, email, password) VALUES (?, ?, ?)', (nombre, email, password_hashed))
+      # Guardar los cambios y cerrar la conexión
+      conn.commit()
+      conn.close()
 
-    # Guardar el nombre del usuario en la sesión
-    session['nombre_usuario'] = nombre
+      # Guardar el nombre del usuario en la sesión
+      session['nombre_usuario'] = nombre
+      
+      # Mensaje de éxito
+      flash('¡Registro exitoso! Bienvenido a la aplicación.', 'success')
 
-    # Redirigir a la pagina principal
-    return redirect(url_for('home'))
+      # Redirigir a la pagina principal
+      return redirect(url_for('home'))
+    
+    except sqlite3.IntegrityError as e:
+      if 'email' in str(e):
+        flash('Error: Este email ya está registrado. Usa otro email.', 'error')
+      elif 'username' in str(e):
+        flash('Error: Este nombre de usuario ya existe. Elige otro nombre.', 'error')
+      else:
+        flash('Error: Ya existe un usuario con estos datos.', 'error')
+    except Exception as e:
+      flash('Error inesperado al registrar usuario. Inténtalo de nuevo.', 'error')
 
   return render_template('registro.html')
 

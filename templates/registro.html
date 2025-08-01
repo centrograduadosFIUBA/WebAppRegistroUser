@@ -6,6 +6,19 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"> <!-- Enlace al archivo CSS -->
 </head>
 <body>
+    <!-- Mensajes Flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div id="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {{ message }}
+                        <span class="close-btn">&times;</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
     <h2>Crea tu cuenta</h2>
     <form action="/registrar" method="post">
         <label for="nombre">Nombre:</label><br>
@@ -19,5 +32,31 @@
 
         <button type="submit">Registrarme</button>
     </form>
+
+    <script>
+        // Auto-ocultar mensajes flash después de 5 segundos
+        document.addEventListener('DOMContentLoaded', function() {
+            const flashMessages = document.querySelectorAll('.flash-message');
+            
+            flashMessages.forEach(function(message) {
+                // Auto-ocultar después de 5 segundos
+                setTimeout(function() {
+                    message.style.animation = 'slideOut 0.3s ease-out';
+                    setTimeout(function() {
+                        message.remove();
+                    }, 300);
+                }, 5000);
+                
+                // Permitir cerrar manualmente
+                const closeBtn = message.querySelector('.close-btn');
+                closeBtn.addEventListener('click', function() {
+                    message.style.animation = 'slideOut 0.3s ease-out';
+                    setTimeout(function() {
+                        message.remove();
+                    }, 300);
+                });
+            });
+        });
+    </script>
 </body>
 </html>

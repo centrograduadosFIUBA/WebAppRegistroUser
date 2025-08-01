@@ -6,6 +6,19 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"> <!-- Enlace al archivo CSS -->
 </head>
 <body>
+    <!-- Mensajes Flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div id="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {{ message }}
+                        <span class="close-btn">&times;</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
     {% if nombre_usuario %}
         <h1>¡Hola {{ nombre_usuario }}! Bienvenido a mi Aplicación</h1>
         <p>Te has registrado exitosamente.</p>
@@ -17,5 +30,31 @@
         <a href="/registrar">Registrarme</a> | 
         <a href="/usuarios">Ver Usuarios</a>
     {% endif %}
+
+    <script>
+        // Auto-ocultar mensajes flash después de 5 segundos
+        document.addEventListener('DOMContentLoaded', function() {
+            const flashMessages = document.querySelectorAll('.flash-message');
+            
+            flashMessages.forEach(function(message) {
+                // Auto-ocultar después de 5 segundos
+                setTimeout(function() {
+                    message.style.animation = 'slideOut 0.3s ease-out';
+                    setTimeout(function() {
+                        message.remove();
+                    }, 300);
+                }, 5000);
+                
+                // Permitir cerrar manualmente
+                const closeBtn = message.querySelector('.close-btn');
+                closeBtn.addEventListener('click', function() {
+                    message.style.animation = 'slideOut 0.3s ease-out';
+                    setTimeout(function() {
+                        message.remove();
+                    }, 300);
+                });
+            });
+        });
+    </script>
 </body>
 </html>

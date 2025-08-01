@@ -28,3 +28,69 @@ button {
   border-radius: 5px;
   cursor: pointer;
 }
+
+/* Estilos para mensajes flash */
+#flash-messages {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  max-width: 400px;
+}
+
+.flash-message {
+  padding: 15px 20px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  color: white;
+  font-weight: bold;
+  position: relative;
+  animation: slideIn 0.3s ease-out;
+  cursor: pointer;
+}
+
+.flash-success {
+  background-color: #28a745;
+  border-left: 5px solid #1e7e34;
+}
+
+.flash-error {
+  background-color: #dc3545;
+  border-left: 5px solid #c82333;
+}
+
+.close-btn {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
