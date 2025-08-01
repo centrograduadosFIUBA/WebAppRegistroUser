@@ -61,6 +61,8 @@ def registrar():
 def usuarios():
   # Conectar a la base de datos
   conn = sqlite3.connect('database.db')
+  # Configurar row_factory para acceder por nombre de campo
+  conn.row_factory = sqlite3.Row
   cursor = conn.cursor()
   
   # Obtener username y email de todos los usuarios
