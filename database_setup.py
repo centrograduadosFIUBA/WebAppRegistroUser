@@ -21,3 +21,5 @@ print("Tabla 'users' creada o ya existente.")
 # Guardar los cambios y cerrar la conexión
 conn.commit()
 conn.close()
+
+# archivo para BD
